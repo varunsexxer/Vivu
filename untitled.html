@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Garima Ji! 🌸</title>
+    <style>
+        :root {
+            --bg-color: #ffeef2;
+            --envelope-color: #ffb3c1;
+            --envelope-dark: #ff85a1;
+            --envelope-inside: #ffccd5;
+            --letter-color: #fffaf0;
+            --text-color: #4a3535;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* Container for the envelope */
+        .envelope-wrapper {
+            position: relative;
+            width: 380px;
+            height: 280px;
+            margin-top: 50px;
+            margin-bottom: 30px;
+        }
+
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background-color: var(--envelope-color);
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Front pockets of envelope using borders */
+        .envelope::before {
+            content: "";
+            position: absolute;
+            z-index: 5;
+            border-left: 190px solid transparent;
+            border-right: 190px solid transparent;
+            border-bottom: 140px solid var(--envelope-inside);
+            bottom: 0;
+            left: 0;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+
+        .envelope::after {
+            content: "";
+            position: absolute;
+            z-index: 6;
+            border-left: 190px solid var(--envelope-color);
+            border-right: 190px solid var(--envelope-color);
+            border-bottom: 140px solid transparent;
+            bottom: 0;
+            left: 0;
+            opacity: 0.8;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+
+        /* Envelope Flap */
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-left: 190px solid transparent;
+            border-right: 190px solid transparent;
+            border-top: 140px solid var(--envelope-dark);
+            transform-origin: top;
+            transition: transform 0.4s ease, z-index 0.2s ease;
+            z-index: 7;
+        }
+
+        /* The Letter inside */
+        .letter {
+            position: absolute;
+            bottom: 10px;
+            left: 15px;
+            width: 350px;
+            height: 250px;
+            background-color: var(--letter-color);
+            border-radius: 8px;
+            padding: 25px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), height 0.6s ease, z-index 0.3s ease;
+            z-index: 3;
+            overflow-y: auto;
+            border-left: 3px solid #ffcad4;
+        }
+
+        /* Letter Styling (Notebook effect) */
+        .letter-text {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-color);
+            white-space: pre-line; /* Keeps your exact line breaks */
+            font-weight: 500;
+        }
+
+        /* Custom Scrollbar for the letter */
+        .letter::-webkit-scrollbar {
+            width: 5px;
+        }
+        .letter::-webkit-scrollbar-thumb {
+            background: #ffccd5;
+            border-radius: 10px;
+        }
+
+        /* Control Buttons */
+        .buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+            z-index: 10;
+        }
+
+        button {
+            padding: 12px 28px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 133, 161, 0.3);
+        }
+
+        .open-btn {
+            background-color: var(--envelope-dark);
+            color: white;
+        }
+
+        .close-btn {
+            background-color: #ffffff;
+            color: var(--envelope-dark);
+            border: 2px solid var(--envelope-dark);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 133, 161, 0.5);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        /* ANIMATION STATES (Triggered by JS) */
+        
+        /* When open state is active */
+        .envelope-wrapper.open .flap {
+            transform: rotateX(180deg);
+            z-index: 2; /* Move behind so letter can slide over it */
+        }
+
+        .envelope-wrapper.open .letter {
+            transform: translateY(-200px); /* Slides it upwards */
+            height: 380px; /* Grows bigger once it's out */
+            z-index: 8; /* Brings it to the very front */
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 400px) {
+            .envelope-wrapper {
+                width: 320px;
+                height: 240px;
+            }
+            .envelope::before, .envelope::after {
+                border-left-width: 160px;
+                border-right-width: 160px;
+            }
+            .flap {
+                border-left-width: 160px;
+                border-right-width: 160px;
+                border-top-width: 120px;
+            }
+            .letter {
+                width: 290px;
+                height: 210px;
+            }
+            .envelope-wrapper.open .letter {
+                transform: translateY(-180px);
+                height: 340px;
+            }
+        }
+        
+        /* Blooming Hearts CSS */
+        .heart-bloom {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #ff85a1;
+            transform: rotate(-45deg);
+            border-radius: 2px;
+            opacity: 0;
+            z-index: 9;
+            pointer-events: none;
+        }
+        
+        .heart-bloom::before,
+        .heart-bloom::after {
+            content: "";
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: inherit;
+            border-radius: 50%;
+        }
+        
+        .heart-bloom::before {
+            top: -5px;
+            left: 0;
+        }
+        
+        .heart-bloom::after {
+            top: 0;
+            left: 5px;
+        }
+        
+        @keyframes heartBloomAnimation {
+            0% {
+                transform: rotate(-45deg) scale(0);
+                opacity: 0;
+                margin-top: 0;
+                margin-left: 0;
+            }
+            20% {
+                opacity: 1;
+                transform: rotate(-45deg) scale(1.2);
+            }
+            100% {
+                transform: rotate(-45deg) scale(0);
+                opacity: 0;
+                margin-top: -50px;
+                margin-left: -20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envelope-wrapper" id="envelopeWrapper">
+        <div class="envelope">
+            <div class="flap"></div>
+            <div class="letter">
+                <div class="letter-text">Happy Birthdayyy, Gawrima jii 🥹🤍🌷.
+
+First of all, happiesttt birthday to the preetiest cutu everrr 😭💗🫶🏻. I genuinely hope your day is filled with the warmest hugs, happiest smiles, good vibes, sweet little surprises, and memories that make you smile even later on 🥹🌷✨. And I truly hope this whole year turns out super kind to you — full of peace, laughter, growth, pretty moments, and all the tiny little things that secretly make your heart happy 🌸💫🤍.
+
+Yk… it still feels kinda funny how we met so coincidentally online, but somehow, in no time, you became one of my favorite people to talk to 😭🤍. I genuinely feel really happy spending time with you and just being around you — even the smallest conversations somehow feel niceee 🥹🫶🏻. You have such a sweet and comforting vibe, baibee 🌷💗. And muhehehe 😭… I do like teasing uh and ragebaiting uh a lot, shotu bcche 🤏🏻🥹, but mah intentions are neverrr to hurt uhh, okayyy? 🤍🌷 So yea… sada mere rho aur hamesha khush rhooo 😭🫶🏻✨ tathhasthuuuu 🥰🌷💫
+
+I really hope life gives you endless reasons to smile this year, bbygurl 🥹💗. May every sad day slowly get replaced with better ones, may happiness find you in the smallest moments, and may good things always somehow find their way to you 🌸🤍✨. And pleaseee keep smiling the way you do 😭💫… it genuinely suits you a little too well, cutu 🌷💗.
+
+Once againn 😭🫶🏻… mere pyaale se, shotu se, cutu se baibee ko happiesttt birthdayyyy 🥹💗🌷✨. Hope your whole day shines as bright as your smileee 🌷💫🤍🫶🏻💗</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="buttons">
+        <button class="open-btn" onclick="openEnvelope()">Open ✉️</button>
+        <button class="close-btn" onclick="closeEnvelope()">Close 🔒</button>
+    </div>
+
+    <script>
+        const envelope = document.getElementById('envelopeWrapper');
+        
+        function createHearts() {
+            const numHearts = 10;
+            for (let i = 0; i < numHearts; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-bloom');
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.top = `${Math.random() * 100}%`;
+                heart.style.backgroundColor = i % 2 === 0 ? '#ff85a1' : '#ffccd5';
+                heart.style.animation = `heartBloomAnimation 1.5s ease-out ${Math.random() * 0.5}s`;
+                
+                envelope.appendChild(heart);
+                
+                // Remove the heart after the animation finishes
+                heart.addEventListener('animationend', () => {
+                    heart.remove();
+                });
+            }
+        }
+
+        function openEnvelope() {
+            envelope.classList.add('open');
+            createHearts();
+        }
+
+        function closeEnvelope() {
+            envelope.classList.remove('open');
+            createHearts();
+            // Scroll the letter back to top smoothly when closing
+            setTimeout(() => {
+                document.querySelector('.letter').scrollTop = 0;
+            }, 400);
+        }
+    </script>
+
+</body>
+</html>
